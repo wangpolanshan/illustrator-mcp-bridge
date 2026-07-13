@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>Illustrator MCP Bridge</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1>Illustrator MCP Bridge</h1>
+    <section class="card" aria-label="Connection settings">
+      <div class="field-row">
+        <label for="port">连接端口</label>
+        <input id="port" type="number" min="1024" max="65535" step="1" inputmode="numeric">
+        <button id="applyPort" type="button">应用</button>
+      </div>
+      <div class="target-row"><span class="label">连接到哪里</span><code id="target">127.0.0.1:8765</code></div>
+      <div class="status-row"><span id="statusDot" class="dot offline"></span><span class="label">状态</span><strong id="status">未连接</strong></div>
+      <button id="retry" class="primary" type="button">重新尝试连接</button>
+    </section>
+    <pre id="log" aria-live="polite">等待连接…</pre>
+  </main>
+  <script src="./CSInterface.js"></script>
+  <script src="./config.js"></script>
+  <script src="./main.js?v=0.2.3"></script>
+</body>
+</html>

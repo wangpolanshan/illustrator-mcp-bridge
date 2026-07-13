@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "illustrator-mcp-bridge"
+version = "0.2.0"
+description = "Windows Illustrator CEP bridge and MCP server"
+requires-python = ">=3.12"
+dependencies = [
+  "mcp>=1.1.1",
+]
+
+[project.scripts]
+illustrator-mcp = "illustrator_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/illustrator_mcp"]
